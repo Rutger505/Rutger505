@@ -88,7 +88,7 @@ const rutger = {
   <img height="170" src="./profile/stats.svg" alt="GitHub stats" />
   <img height="170" src="./profile/top-langs.svg" alt="Top languages" />
   <br />
-  <img src="https://streak-stats.demolab.com?user=Rutger505&theme=tokyonight&hide_border=true&border_radius=10" alt="GitHub streak" />
+  <img src="./profile/streak.svg" alt="GitHub streak" />
 </div>
 
 <!-- Footer -->
