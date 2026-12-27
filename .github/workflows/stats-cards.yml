@@ -7,6 +7,7 @@ on:
   push:
     paths:
       - .github/workflows/stats-cards.yml
+      - scripts/streak-card/**
 
 concurrency:
   group: stats-cards-${{ github.ref }}
@@ -18,6 +19,9 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v6
+        with:
+          # Branch tip instead of the triggering commit, so a queued run can still push
+          ref: ${{ github.ref }}
 
       - name: Generate stats card
         uses: stats-organization/github-readme-stats-action@v2
@@ -36,6 +40,14 @@ jobs:
           path: profile/top-langs.svg
           token: ${{ secrets.GITHUB_TOKEN }}
           fail_on_error: true
+
+      - name: Test streak card
+        run: node --test scripts/streak-card/streak.test.mjs
+
+      - name: Generate streak card
+        run: node scripts/streak-card/main.mjs Rutger505 profile/streak.svg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Commit changed cards
         run: |
